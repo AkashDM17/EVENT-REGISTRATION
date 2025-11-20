@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registration System - Events</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/backgrounds.css">
+    <style>
+        .message {
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            text-align: center;
+        }
+        
+        .message.error {
+            background-color: #ffebee;
+            color: #c62828;
+            border: 1px solid #ef9a9a;
+        }
+        
+        .message.success {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            border: 1px solid #a5d6a7;
+        }
+        
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 20px;
+        }
+        
+        .event-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .event-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .event-card h3 {
+            margin-top: 10px;
+            color: #333;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+        
+        .event-card p {
+            margin: 8px 0;
+            color: #666;
+            line-height: 1.5;
+        }
+        
+        .event-card .btn {
+            margin-top: 15px;
+            width: 100%;
+            padding: 12px;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+        }
+        
+        .event-card .btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .spots {
+            padding: 8px;
+            border-radius: 4px;
+            background-color: #e3f2fd;
+            color: #1565c0;
+            text-align: center;
+            margin: 15px 0;
+        }
+        
+        .spots.full {
+            background-color: #ffebee;
+            color: #c62828;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+            font-size: 1.2em;
+            color: white;
+            grid-column: 1 / -1;
+        }
+        
+        .no-events {
+            text-align: center;
+            padding: 40px;
+            font-size: 1.2em;
+            color: white;
+            grid-column: 1 / -1;
+        }
+        /* Category badges */
+        
+        .category-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 500;
+            margin-bottom: 10px;
+            text-transform: capitalize;
+        }
+        
+        .category-badge.technology {
+            background-color: #e3f2fd;
+            color: #1565c0;
+        }
+        
+        .category-badge.business {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .category-badge.music {
+            background-color: #fce4ec;
+            color: #c2185b;
+        }
+        
+        .category-badge.sports {
+            background-color: #fff3e0;
+            color: #e65100;
+        }
+        
+        .category-badge.education {
+            background-color: #f3e5f5;
+            color: #7b1fa2;
+        }
+        /* Filter section */
+        
+        .filter-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .filter-section select {
+            padding: 8px 12px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+            background-color: white;
+            min-width: 150px;
+        }
+        
+        .filter-section input {
+            padding: 8px 12px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+            min-width: 200px;
+        }
+        
+        .filter-label {
+            font-weight: 500;
+            color: #333;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="events-page bg-overlay">
+        <nav class="navbar">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="register.html">Register</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+
+        <div class="container">
+            <h1 style="text-align: center; margin: 40px 0; color: white;">Available Events</h1>
+
+            <div class="filter-section">
+                <div>
+                    <span class="filter-label">Category:</span>
+                    <select id="category-filter">
+                        <option value="">All Categories</option>
+                        <option value="technology">Technology</option>
+                        <option value="business">Business</option>
+                        <option value="music">Music</option>
+                        <option value="sports">Sports</option>
+                        <option value="education">Education</option>
+                    </select>
+                </div>
+                <div>
+                    <span class="filter-label">Search:</span>
+                    <input type="text" id="search-filter" placeholder="Search events...">
+                </div>
+            </div>
+
+            <div class="event-grid">
+                <!-- Events will be loaded dynamically -->
+            </div>
+        </div>
+    </div>
+    <script src="js/events.js"></script>
+</body>
+
+</html>
